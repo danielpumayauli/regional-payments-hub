@@ -1,0 +1,14 @@
+# Copy to Pulumi.dev.yaml and set secrets with:
+#   pulumi config set --secret dbPassword "YourStrongPassword123!"
+#   pulumi config set --secret openpayPrivateKey "sk_test_..."
+#   pulumi config set --secret openpayWebhookSecret "whsec_..."
+#   pulumi config set --secret wompiPrivateKey "prv_test_..."
+#   pulumi config set --secret wompiEventsSecret "test_events_..."
+config:
+  aws:region: us-east-1
+  regional-payments-hub:environment: dev
+  regional-payments-hub:gatewayMode: mock
+  regional-payments-hub:desiredCount: "1"
+  regional-payments-hub:imageTag: latest
+  regional-payments-hub:openpayMerchantId: mock_merchant_mx
+  regional-payments-hub:wompiPublicKey: pub_test_mock_wompi

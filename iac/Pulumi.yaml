@@ -1,0 +1,3 @@
+name: regional-payments-hub
+runtime: go
+description: AWS IaC for Regional Payments Hub (VPC, ALB, ECS Fargate, RDS PostgreSQL, Secrets Manager)

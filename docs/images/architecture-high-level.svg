@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1310 665" width="1310" height="665" style="background:#ffffff;font-family:'Segoe UI',Inter,system-ui,sans-serif">
+<defs>
+  <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#0f172a"/></marker>
+  <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#1d4ed8"/></marker>
+  <marker id="arrow-rds" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#3b48cc"/></marker>
+  <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#dd344c"/></marker>
+  <marker id="arrow-cw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#e7157b"/></marker>
+  <marker id="arrow-ecr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#ed7100"/></marker>
+  <marker id="arrow-wh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#0284c7"/></marker>
+</defs>
+<rect x="320" y="35" width="650" height="610" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 4"/>
+<image x="336" y="48" width="32" height="32" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iOCIgZmlsbD0iIzIzMkYzRSIvPjxwYXRoIGQ9Ik0xNCAyNmMwLTQuNCAzLjYtOCA4LTggMy4yIDAgNiAxLjkgNy4zIDQuNi42LS4yIDEuMi0uMyAxLjktLjMgMy4yIDAgNS44IDIuNiA1LjggNS43IDAgMy4xLTIuNiA1LjUtNS44IDUuNUgxNS41Yy0zIDAtNS41LTIuMy01LjUtNS4yIDAtMi40IDEuNy00LjUgNC01LjF6IiBmaWxsPSIjRkY5OTAwIi8+PHBhdGggZD0iTTEyIDM2LjVjNi41IDMuMiAxNS41IDMuMiAyMi41LS41IiBzdHJva2U9IiNGRjk5MDAiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz48L3N2Zz4="/>
+<text x="376" y="69" font-size="15" font-weight="600" fill="#92400e">AWS Cloud · VPC (2 AZs, Pulumi Go IaC)</text>
+<rect x="340" y="105" width="195" height="515" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5" stroke-dasharray="6 4"/>
+<image x="352" y="115" width="24" height="24" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iOCIgZmlsbD0iIzhDNEZGRiIvPjxyZWN0IHg9IjExIiB5PSIxMyIgd2lkdGg9IjI2IiBoZWlnaHQ9IjIyIiByeD0iNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWRhc2hhcnJheT0iNCAzIi8+PGNpcmNsZSBjeD0iMjQiIGN5PSIyNCIgcj0iNSIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg=="/>
+<text x="382" y="130.5" font-size="12.5" font-weight="500" fill="#166534">Public Subnets</text>
+<rect x="550" y="105" width="400" height="515" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="565" y="130.5" font-size="12.5" font-weight="500" fill="#1e40af">Private Subnets (Security Groups encadenados)</text>
+<rect x="30" y="125" width="240" height="345" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="46" y="151" font-size="13" font-weight="500" fill="#334155">Clientes &amp; Documentación</text>
+<rect x="46" y="185" width="208" height="72" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+<image x="58" y="203" width="36" height="36" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iOCIgZmlsbD0iIzFENEVEOCIvPjxyZWN0IHg9IjEwIiB5PSIxMyIgd2lkdGg9IjI4IiBoZWlnaHQ9IjIyIiByeD0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuNCIvPjxwYXRoIGQ9Ik0xMCAxOWgyOCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSIxNC41IiBjeT0iMTYiIHI9IjEiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIxOC41IiBjeT0iMTYiIHI9IjEiIGZpbGw9IiNmZmYiLz48L3N2Zz4="/>
+<text x="104" y="213" font-size="14" font-weight="600" fill="#0f172a">Demo UI</text>
+<text x="104" y="231.5" font-size="11.5" font-weight="500" fill="#475569">React 19 + TypeScript</text>
+<rect x="46" y="335" width="208" height="72" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+<image x="58" y="353" width="36" height="36" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iOCIgZmlsbD0iIzY1QTMwRCIvPjx0ZXh0IHg9IjI0IiB5PSIzMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZiI+ey4uLn08L3RleHQ+PC9zdmc+"/>
+<text x="104" y="363" font-size="14" font-weight="600" fill="#0f172a">Swagger UI</text>
+<text x="104" y="381.5" font-size="11.5" font-weight="500" fill="#475569">OpenAPI 3.0.3 (//go:embed)</text>
+<rect x="355" y="260" width="165" height="76" rx="10" fill="#ffffff" stroke="#8c4fff" stroke-width="1.8"/>
+<image x="367" y="280" width="36" height="36" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iOCIgZmlsbD0iIzhDNEZGRiIvPjxjaXJjbGUgY3g9IjE0IiBjeT0iMjQiIHI9IjQiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIzNCIgY3k9IjE0IiByPSIzLjUiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIzNCIgY3k9IjI0IiByPSIzLjUiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIzNCIgY3k9IjM0IiByPSIzLjUiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMTggMjRoMTJNMTcgMjJsMTMtN00xNyAyNmwxMyA3IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4="/>
+<text x="413" y="288" font-size="14" font-weight="600" fill="#0f172a">AWS ALB</text>
+<text x="413" y="306.5" font-size="11.5" font-weight="500" fill="#475569">Ingress HTTP/S</text>
+<rect x="568" y="260" width="182" height="76" rx="10" fill="#ffffff" stroke="#ed7100" stroke-width="1.8"/>
+<image x="580" y="280" width="36" height="36" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iOCIgZmlsbD0iI0VENzEwMCIvPjxwb2x5Z29uIHBvaW50cz0iMjQsMTAgMzYsMTcgMzYsMzEgMjQsMzggMTIsMzEgMTIsMTciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cmVjdCB4PSIxOCIgeT0iMTgiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMiIgcng9IjIiIGZpbGw9IiNmZmYiLz48L3N2Zz4="/>
+<text x="626" y="288" font-size="14" font-weight="600" fill="#0f172a">ECS Fargate</text>
+<text x="626" y="306.5" font-size="11.5" font-weight="500" fill="#475569">Go API (net/http)</text>
+<rect x="768" y="155" width="168" height="72" rx="10" fill="#ffffff" stroke="#3b48cc" stroke-width="1.8"/>
+<image x="780" y="173" width="36" height="36" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iOCIgZmlsbD0iIzNCNDhDQyIvPjxlbGxpcHNlIGN4PSIyNCIgY3k9IjE1IiByeD0iMTEiIHJ5PSI0LjUiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMTMgMTV2MThjMCAyLjUgNC45IDQuNSAxMSA0LjVzMTEtMiAxMS00LjVWMTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjQiLz48cGF0aCBkPSJNMTMgMjRjMCAyLjUgNC45IDQuNSAxMSA0LjVzMTEtMiAxMS00LjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+PC9zdmc+"/>
+<text x="826" y="183" font-size="14" font-weight="600" fill="#0f172a">RDS PostgreSQL</text>
+<text x="826" y="201.5" font-size="11.5" font-weight="500" fill="#475569">v16 · pgx/v5</text>
+<rect x="768" y="355" width="168" height="72" rx="10" fill="#ffffff" stroke="#dd344c" stroke-width="1.8"/>
+<image x="780" y="373" width="36" height="36" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iOCIgZmlsbD0iI0REMzQ0QyIvPjxyZWN0IHg9IjE0IiB5PSIyMSIgd2lkdGg9IjIwIiBoZWlnaHQ9IjE1IiByeD0iMyIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0xOCAyMXYtNGE2IDYgMCAwIDEgMTIgMHY0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMi42Ii8+PGNpcmNsZSBjeD0iMjQiIGN5PSIyOCIgcj0iMi4yIiBmaWxsPSIjREQzNDRDIi8+PC9zdmc+"/>
+<text x="826" y="383" font-size="14" font-weight="600" fill="#0f172a">Secrets Manager</text>
+<text x="826" y="401.5" font-size="11.5" font-weight="500" fill="#475569">12-Factor Env Vars</text>
+<rect x="568" y="495" width="182" height="72" rx="10" fill="#ffffff" stroke="#e7157b" stroke-width="1.8"/>
+<image x="580" y="513" width="36" height="36" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iOCIgZmlsbD0iI0U3MTU3QiIvPjxjaXJjbGUgY3g9IjIyIiBjeT0iMjIiIHI9IjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjYiLz48cGF0aCBkPSJNMjkgMjlsNyA3IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTE3IDI0bDMtNCAzIDMgNC01IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+"/>
+<text x="626" y="523" font-size="14" font-weight="600" fill="#0f172a">CloudWatch Logs</text>
+<text x="626" y="541.5" font-size="11.5" font-weight="500" fill="#475569">slog JSON</text>
+<rect x="768" y="495" width="168" height="72" rx="10" fill="#ffffff" stroke="#ed7100" stroke-width="1.8"/>
+<image x="780" y="513" width="36" height="36" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iOCIgZmlsbD0iI0VENzEwMCIvPjxyZWN0IHg9IjEyIiB5PSIxMyIgd2lkdGg9IjEwIiBoZWlnaHQ9IjEwIiByeD0iMS41IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMjYiIHk9IjEzIiB3aWR0aD0iMTAiIGhlaWdodD0iMTAiIHJ4PSIxLjUiIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMiIgeT0iMjYiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxMCIgcng9IjEuNSIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjI2IiB5PSIyNiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjEwIiByeD0iMS41IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMi4yIi8+PC9zdmc+"/>
+<text x="826" y="523" font-size="14" font-weight="600" fill="#0f172a">Amazon ECR</text>
+<text x="826" y="541.5" font-size="11.5" font-weight="500" fill="#475569">Imagen Docker Go</text>
+<rect x="1015" y="125" width="265" height="345" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="1030" y="151" font-size="13" font-weight="500" fill="#334155">Pasarelas (mock | sandbox)</text>
+<rect x="1032" y="185" width="230" height="74" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+<image x="1044" y="204" width="36" height="36" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iOCIgZmlsbD0iIzBGMTcyQSIvPjxyZWN0IHg9IjExIiB5PSIxNSIgd2lkdGg9IjI2IiBoZWlnaHQ9IjE4IiByeD0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuMyIvPjxwYXRoIGQ9Ik0xMSAyMWgyNiIgc3Ryb2tlPSIjMzhCREY4IiBzdHJva2Utd2lkdGg9IjIuNSIvPjwvc3ZnPg=="/>
+<text x="1090" y="213" font-size="14" font-weight="600" fill="#0f172a">Openpay MX</text>
+<text x="1090" y="231.5" font-size="11.5" font-weight="500" fill="#475569">MXN · Webhook HMAC-SHA256</text>
+<rect x="1032" y="335" width="230" height="74" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+<image x="1044" y="354" width="36" height="36" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iOCIgZmlsbD0iIzBGMTcyQSIvPjxyZWN0IHg9IjExIiB5PSIxNSIgd2lkdGg9IjI2IiBoZWlnaHQ9IjE4IiByeD0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuMyIvPjxwYXRoIGQ9Ik0xMSAyMWgyNiIgc3Ryb2tlPSIjMzhCREY4IiBzdHJva2Utd2lkdGg9IjIuNSIvPjwvc3ZnPg=="/>
+<text x="1090" y="363" font-size="14" font-weight="600" fill="#0f172a">Wompi CO</text>
+<text x="1090" y="381.5" font-size="11.5" font-weight="500" fill="#475569">COP · Checksum SHA-256</text>
+<polyline points="254,221 355,286" fill="none" stroke="#1d4ed8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+<polyline points="254,371 355,312" fill="none" stroke="#1d4ed8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+<text x="278" y="239" font-size="11" font-weight="500" fill="#1d4ed8">HTTPS</text>
+<polyline points="520,298 568,298" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-dark)"/>
+<polyline points="750,280 768,195" fill="none" stroke="#3b48cc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-rds)"/>
+<text x="718" y="226" font-size="11" font-weight="500" fill="#3b48cc">SQL</text>
+<polyline points="768,390 750,318" fill="none" stroke="#dd344c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#arrow-red)"/>
+<text x="692" y="383" font-size="11" font-weight="500" fill="#dd344c">Env Vars</text>
+<polyline points="659,336 659,495" fill="none" stroke="#e7157b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#arrow-cw)"/>
+<polyline points="852,495 705,336" fill="none" stroke="#ed7100" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#arrow-ecr)"/>
+<polyline points="750,272 1032,222" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-dark)"/>
+<text x="890" y="237" font-size="11" font-weight="500" fill="#0f172a">Cargo MX</text>
+<polyline points="750,314 1032,368" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-dark)"/>
+<text x="890" y="337" font-size="11" font-weight="500" fill="#0f172a">Cargo CO</text>
+<polyline points="1147,185 1147,78 438,78 438,260" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-wh)"/>
+<text x="710" y="67.5" font-size="11.5" font-weight="500" fill="#0284c7">Webhook Openpay (HMAC-SHA256)</text>
+<polyline points="1147,409 1147,608 438,608 438,336" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-wh)"/>
+<text x="710" y="597.5" font-size="11.5" font-weight="500" fill="#0284c7">Webhook Wompi (SHA-256 Checksum)</text>
+</svg>

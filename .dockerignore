@@ -1,0 +1,12 @@
+# Exclude unrelated directories from Go API build context
+web/
+iac/
+deployments/
+migrations/
+.git/
+.gitignore
+.env
+.env.*
+docker-compose.yml
+Makefile
+*.md

@@ -1,0 +1,125 @@
+pipeline {
+    agent any
+
+    options {
+        timestamps()
+        ansiColor('xterm')
+        disableConcurrentBuilds()
+        timeout(time: 20, unit: 'MINUTES')
+    }
+
+    parameters {
+        choice(name: 'ENVIRONMENT', choices: ['dev', 'staging'], description: 'Target Pulumi stack / AWS environment')
+        booleanParam(name: 'APPLY_IAC', defaultValue: false, description: 'Run pulumi up after preview (manual gate for safety)')
+    }
+
+    environment {
+        AWS_REGION     = 'us-east-1'
+        APP_NAME       = 'regional-payments-hub'
+        GO_IMAGE       = 'golang:1.22-alpine'
+        IMAGE_TAG      = "${env.GIT_COMMIT ? env.GIT_COMMIT.take(8) : env.BUILD_NUMBER}"
+        PULUMI_STACK   = "${params.ENVIRONMENT}"
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Go Lint & Static Analysis') {
+            steps {
+                sh """
+                    docker run --rm -v "\${WORKSPACE}:/src" -w /src ${GO_IMAGE} sh -c '
+                        test -z "\$(gofmt -l cmd internal)" &&
+                        go vet ./...
+                    '
+                """
+            }
+        }
+
+        stage('Go Unit Tests') {
+            steps {
+                sh """
+                    docker run --rm -v "\${WORKSPACE}:/src" -w /src ${GO_IMAGE} sh -c '
+                        go test -v -coverprofile=coverage.out ./...
+                    '
+                """
+            }
+        }
+
+        stage('Verify IaC (Pulumi Go)') {
+            steps {
+                sh """
+                    docker run --rm -v "\${WORKSPACE}:/src" -w /src/iac ${GO_IMAGE} sh -c '
+                        go vet ./... &&
+                        go build -o /tmp/iac-check ./...
+                    '
+                """
+            }
+        }
+
+        stage('Build & Push Container Image') {
+            when {
+                anyOf {
+                    branch 'main'
+                    expression { return params.APPLY_IAC }
+                }
+            }
+            steps {
+                withCredentials([[$class: 'AmazonWebServicesCredentialsBinding', credentialsId: 'aws-deployer-creds']]) {
+                    sh '''
+                        ECR_URI=$(cd iac && pulumi stack output ecrRepoUrl --stack ${PULUMI_STACK})
+                        aws ecr get-login-password --region ${AWS_REGION} | docker login --username AWS --password-stdin "${ECR_URI%/*}"
+                        docker build -t "${ECR_URI}:${IMAGE_TAG}" -t "${ECR_URI}:latest" .
+                        docker push "${ECR_URI}:${IMAGE_TAG}"
+                        docker push "${ECR_URI}:latest"
+                    '''
+                }
+            }
+        }
+
+        stage('IaC Preview (Pulumi)') {
+            steps {
+                withCredentials([
+                    [$class: 'AmazonWebServicesCredentialsBinding', credentialsId: 'aws-deployer-creds'],
+                    string(credentialsId: 'pulumi-access-token', variable: 'PULUMI_ACCESS_TOKEN')
+                ]) {
+                    dir('iac') {
+                        sh '''
+                            pulumi stack select ${PULUMI_STACK} --non-interactive
+                            pulumi config set imageTag ${IMAGE_TAG} --stack ${PULUMI_STACK}
+                            pulumi preview --diff --non-interactive
+                        '''
+                    }
+                }
+            }
+        }
+
+        stage('IaC Deploy (Pulumi Up)') {
+            when {
+                expression { return params.APPLY_IAC == true }
+            }
+            steps {
+                input message: "Approve Pulumi deployment to ${params.ENVIRONMENT} (image ${IMAGE_TAG})?"
+                withCredentials([
+                    [$class: 'AmazonWebServicesCredentialsBinding', credentialsId: 'aws-deployer-creds'],
+                    string(credentialsId: 'pulumi-access-token', variable: 'PULUMI_ACCESS_TOKEN')
+                ]) {
+                    dir('iac') {
+                        sh '''
+                            pulumi up --yes --non-interactive --stack ${PULUMI_STACK}
+                        '''
+                    }
+                }
+            }
+        }
+    }
+
+    post {
+        always {
+            cleanWs(cleanWhenNotBuilt: false, deleteDirs: true, notFailBuild: true)
+        }
+    }
+}

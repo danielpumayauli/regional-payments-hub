@@ -1,0 +1,73 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: payments-hub-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-payments}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-payments}
+      POSTGRES_DB: ${POSTGRES_DB:-payments_hub}
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -p 5432 -U ${POSTGRES_USER:-payments} -d ${POSTGRES_DB:-payments_hub}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  migrate:
+    image: migrate/migrate:v4.17.1
+    container_name: payments-hub-migrate
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./migrations:/migrations:ro
+    command:
+      - "-path=/migrations"
+      - "-database=postgres://${POSTGRES_USER:-payments}:${POSTGRES_PASSWORD:-payments}@db:5432/${POSTGRES_DB:-payments_hub}?sslmode=disable"
+      - "up"
+    restart: "no"
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: payments-hub-api
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      APP_ENV: ${APP_ENV:-local}
+      APP_PORT: ${APP_PORT:-8080}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      DATABASE_URL: ${DATABASE_URL:-postgres://payments:payments@db:5432/payments_hub?sslmode=disable}
+      GATEWAY_MODE: ${GATEWAY_MODE:-mock}
+      OPENPAY_MERCHANT_ID: ${OPENPAY_MERCHANT_ID:-mock_merchant_mx}
+      OPENPAY_PRIVATE_KEY: ${OPENPAY_PRIVATE_KEY:-sk_mock_openpay_private_key}
+      OPENPAY_WEBHOOK_SECRET: ${OPENPAY_WEBHOOK_SECRET:-whsec_mock_openpay}
+      OPENPAY_BASE_URL: ${OPENPAY_BASE_URL:-https://sandbox-api.openpay.mx/v1}
+      WOMPI_PUBLIC_KEY: ${WOMPI_PUBLIC_KEY:-pub_test_mock_wompi}
+      WOMPI_PRIVATE_KEY: ${WOMPI_PRIVATE_KEY:-prv_test_mock_wompi}
+      WOMPI_EVENTS_SECRET: ${WOMPI_EVENTS_SECRET:-test_events_mock_wompi}
+      WOMPI_BASE_URL: ${WOMPI_BASE_URL:-https://sandbox.wompi.co/v1}
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+    container_name: payments-hub-web
+    depends_on:
+      - api
+    ports:
+      - "${WEB_PORT:-3000}:80"
+    restart: unless-stopped
+
+volumes:
+  pgdata:

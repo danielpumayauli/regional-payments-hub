@@ -1,0 +1,454 @@
+openapi: 3.0.3
+info:
+  title: Regional Payments Hub API
+  version: 1.0.0
+  description: |
+    Arquitectura de referencia agnóstica construida en **Go** para demostrar integraciones de pago multipaís (**Openpay MX** y **Wompi CO**), idempotencia transaccional, recepción de webhooks firmados, persistencia en PostgreSQL e IaC en AWS con Pulumi.
+
+    - Primero consulta `GET /api/v1/users` para obtener un `user_id` de prueba (`MX` o `CO`).
+    - Luego envía `POST /api/v1/payments` con el header `Idempotency-Key` para enrutar `MX` -> **Openpay** o `CO` -> **Wompi**.
+    - Por último dispara `POST /api/v1/webhooks/{provider}` con la firma o checksum del proveedor para actualizar el pago a `APPROVED` o `DECLINED`.
+servers:
+  - url: http://localhost:8080
+    description: Servidor local con Docker Compose
+tags:
+  - name: Health
+    description: Verificación de estado del servicio y conexión a la base de datos
+  - name: Users
+    description: Directorio de usuarios de prueba anonimizados
+  - name: Payments
+    description: Creación de pagos multipasarela y consulta de estado normalizado
+  - name: Webhooks
+    description: Notificaciones asíncronas firmadas por cada pasarela
+paths:
+  /health:
+    get:
+      tags: [Health]
+      summary: Service and database health check
+      responses:
+        "200":
+          description: El servicio y PostgreSQL responden correctamente
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthResponse"
+        "503":
+          description: No se pudo conectar con la base de datos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthResponse"
+
+  /api/v1/users:
+    get:
+      tags: [Users]
+      summary: List anonymized demo users
+      description: Devuelve los usuarios demo precargados (MX y CO) para elegir un `user_id` y probar la creación de pagos.
+      parameters:
+        - name: country
+          in: query
+          required: false
+          description: Filtro opcional por país (`MX` o `CO`)
+          schema:
+            type: string
+            enum: [MX, CO]
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+        - name: offset
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+      responses:
+        "200":
+          description: Lista paginada de usuarios demo
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListUsersResponse"
+        "400":
+          description: Parámetro de filtro o paginación inválido
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /api/v1/payments:
+    post:
+      tags: [Payments]
+      summary: Create a regional payment charge
+      description: |
+        Enruta automáticamente `MX` (`MXN`) hacia **Openpay** y `CO` (`COP`) hacia **Wompi**.
+        Garantiza idempotencia mediante el header `Idempotency-Key`: repetir exactamente la misma petición responde `200 OK` con `X-Idempotent-Replay: true`, mientras que reutilizar la llave con otro payload devuelve `409 Conflict`.
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          description: Llave única generada por el cliente para evitar cobros duplicados
+          schema:
+            type: string
+            example: order-mx-2026-0001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreatePaymentRequest"
+            examples:
+              mexico_openpay:
+                summary: Mexico payment (Openpay MXN)
+                value:
+                  user_id: "11111111-1111-4111-8111-111111111101"
+                  country: "MX"
+                  currency: "MXN"
+                  amount_cents: 49900
+                  description: "Demo order MX - Openpay"
+              colombia_wompi:
+                summary: Colombia payment (Wompi COP)
+                value:
+                  user_id: "22222222-2222-4222-8222-222222222201"
+                  country: "CO"
+                  currency: "COP"
+                  amount_cents: 12000000
+                  description: "Demo order CO - Wompi"
+      responses:
+        "201":
+          description: Pago creado y enrutado a la pasarela correspondiente
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Payment"
+        "200":
+          description: Respuesta idempotente de un pago creado previamente
+          headers:
+            X-Idempotent-Replay:
+              schema:
+                type: string
+                example: "true"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Payment"
+        "400":
+          description: Error de validación (falta header, UUID inválido, país no soportado o moneda incompatible)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Usuario no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: La llave de idempotencia se reutilizó con un payload distinto
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "502":
+          description: Error al comunicarse con la pasarela de pago externa
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /api/v1/payments/{id}:
+    get:
+      tags: [Payments]
+      summary: Get normalized payment status and webhook events
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: UUID del pago
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Detalle del pago e historial de webhooks recibidos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Payment"
+        "400":
+          description: El UUID del pago no tiene un formato válido
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Pago no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /api/v1/webhooks/{provider}:
+    post:
+      tags: [Webhooks]
+      summary: Ingest a signed payment gateway webhook
+      description: |
+        Valida la firma o checksum criptográfico de **Openpay** (`X-Openpay-Signature` en HMAC-SHA256) o **Wompi** (`signature.checksum` / `X-Event-Checksum` en SHA-256), evita duplicados usando `(provider, provider_event_id)` y actualiza el estado del pago.
+      parameters:
+        - name: provider
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [openpay, wompi]
+        - name: X-Openpay-Signature
+          in: header
+          required: false
+          description: Firma hexadecimal HMAC-SHA256 del cuerpo crudo calculada con `OPENPAY_WEBHOOK_SECRET` (obligatoria para `openpay`)
+          schema:
+            type: string
+        - name: X-Event-Checksum
+          in: header
+          required: false
+          description: Header opcional con el checksum SHA-256 de Wompi (también se valida `signature.checksum` dentro del payload)
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            examples:
+              openpay_succeeded:
+                summary: Openpay MX charge.succeeded
+                value:
+                  id: "evt_op_001"
+                  type: "charge.succeeded"
+                  transaction:
+                    id: "op_mx_replace_with_provider_tx_id"
+                    status: "completed"
+              wompi_approved:
+                summary: Wompi CO transaction.updated (APPROVED)
+                value:
+                  event: "transaction.updated"
+                  timestamp: 1735000000
+                  data:
+                    transaction:
+                      id: "wmp_co_replace_with_provider_tx_id"
+                      status: "APPROVED"
+                      amount_in_cents: 12000000
+                  signature:
+                    properties:
+                      - "transaction.id"
+                      - "transaction.status"
+                      - "transaction.amount_in_cents"
+                    checksum: "replace_with_sha256_checksum"
+      responses:
+        "200":
+          description: Webhook verificado y procesado (o ignorado de forma segura si llegó duplicado)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WebhookResult"
+        "400":
+          description: Proveedor no soportado o payload malformado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          description: Firma o checksum del webhook ausente o inválido
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: No se encontró la transacción referenciada por la pasarela
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+components:
+  schemas:
+    HealthResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          example: ok
+        service:
+          type: string
+          example: regional-payments-hub
+        environment:
+          type: string
+          example: local
+        gateway_mode:
+          type: string
+          example: mock
+        database:
+          type: string
+          example: up
+        timestamp:
+          type: string
+          format: date-time
+
+    User:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        full_name:
+          type: string
+          example: Ana Morales
+        email:
+          type: string
+          format: email
+          example: ana.morales@example.mx
+        country:
+          type: string
+          enum: [MX, CO]
+        created_at:
+          type: string
+          format: date-time
+
+    ListUsersResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/User"
+        total:
+          type: integer
+          example: 4
+        limit:
+          type: integer
+          example: 20
+        offset:
+          type: integer
+          example: 0
+
+    CreatePaymentRequest:
+      type: object
+      required: [user_id, country, currency, amount_cents]
+      properties:
+        user_id:
+          type: string
+          format: uuid
+        country:
+          type: string
+          enum: [MX, CO]
+        currency:
+          type: string
+          enum: [MXN, COP]
+        amount_cents:
+          type: integer
+          format: int64
+          minimum: 1
+          example: 49900
+        description:
+          type: string
+          maxLength: 255
+          example: Demo order MX
+
+    PaymentEvent:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        payment_id:
+          type: string
+          format: uuid
+        provider:
+          type: string
+          enum: [openpay, wompi]
+        provider_event_id:
+          type: string
+        event_type:
+          type: string
+        payload:
+          type: object
+        received_at:
+          type: string
+          format: date-time
+
+    Payment:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        user_id:
+          type: string
+          format: uuid
+        country:
+          type: string
+          enum: [MX, CO]
+        currency:
+          type: string
+          enum: [MXN, COP]
+        amount_cents:
+          type: integer
+          format: int64
+        description:
+          type: string
+        provider:
+          type: string
+          enum: [openpay, wompi]
+        provider_tx_id:
+          type: string
+        status:
+          type: string
+          enum: [PENDING, APPROVED, DECLINED, ERROR]
+        checkout_url:
+          type: string
+          format: uri
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+        events:
+          type: array
+          items:
+            $ref: "#/components/schemas/PaymentEvent"
+
+    WebhookResult:
+      type: object
+      properties:
+        payment_id:
+          type: string
+          format: uuid
+        provider:
+          type: string
+          enum: [openpay, wompi]
+        event_type:
+          type: string
+        status:
+          type: string
+          enum: [PENDING, APPROVED, DECLINED, ERROR]
+        duplicate:
+          type: boolean
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+          example: invalid_input
+        message:
+          type: string
+          example: Idempotency-Key header is required
+        request_id:
+          type: string

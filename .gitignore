@@ -1,0 +1,58 @@
+# Environment & secrets (keep *.example templates)
+.env
+.env.*
+!.env.example
+web/.env
+web/.env.*
+!web/.env.example
+
+# Private keys & certificates
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Go build & test artifacts
+bin/
+dist/
+vendor/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+*.prof
+coverage.out
+coverage.html
+
+# Pulumi local state, binaries & stack secrets (keep Pulumi.yaml & *.example)
+iac/.pulumi/
+iac/bin/
+iac/Pulumi.*.yaml
+!iac/Pulumi.*.yaml.example
+!iac/Pulumi.yaml
+
+# Frontend dependencies, build & cache artifacts
+web/node_modules/
+web/dist/
+web/coverage/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Logs & temporary files
+*.log
+*.tmp
+
+# IDE & OS
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
